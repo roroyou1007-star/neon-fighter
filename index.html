@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON FIGHTER</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><span>NEON</span> FIGHTER <small>ARCADE EDITION</small></div>
+      <button id="sound" aria-label="切換音效">SOUND: ON</button>
+    </header>
+    <section class="game-wrap" aria-label="格鬥遊戲">
+      <canvas id="game" width="1100" height="620"></canvas>
+      <div class="round-call" id="roundCall">ROUND 1</div>
+      <div class="result" id="result" hidden><b id="resultText">YOU WIN</b><span>按 ENTER 再戰一回</span></div>
+    </section>
+    <section class="controls">
+      <div><strong>MOVE</strong><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div>
+      <div><strong>PUNCH</strong><span><kbd>U</kbd> LIGHT　<kbd>I</kbd> MEDIUM　<kbd>O</kbd> HEAVY</span></div>
+      <div><strong>KICK</strong><span><kbd>J</kbd> LIGHT　<kbd>K</kbd> MEDIUM　<kbd>L</kbd> HEAVY</span></div>
+      <p>靠近對手出拳或踢擊，連續命中可累積 COMBO。</p>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
