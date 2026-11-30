@@ -79,11 +79,23 @@ function drawFighter(f) {
   ctx.restore();
   if(f.combo >= 2) { ctx.fillStyle='#fff0a6'; ctx.font='900 20px sans-serif'; ctx.fillText(`${f.combo} HIT`, x-28,y-278); }
 }
-function bar(x, y, f, reverse) { ctx.fillStyle='#07101e'; ctx.fillRect(x,y,440,28); ctx.fillStyle='#f0d557'; ctx.fillRect(x+4,y+4,432*(f.health/100),20); if(reverse){ ctx.save(); ctx.translate(x+440,y); ctx.scale(-1,1); ctx.fillStyle='#f0d557';ctx.fillRect(4,4,432*(f.health/100),20);ctx.restore(); } ctx.strokeStyle='#fff0bc';ctx.strokeRect(x,y,440,28); ctx.fillStyle='#fff';ctx.font='900 18px sans-serif';ctx.fillText(f.name,x,y-9); }
+function bar(x, y, f, color, reverse = false) {
+  const innerWidth = 432;
+  const healthWidth = innerWidth * (f.health / 100);
+  ctx.fillStyle = '#07101e';
+  ctx.fillRect(x, y, 440, 28);
+  ctx.fillStyle = color;
+  ctx.fillRect(reverse ? x + 4 + innerWidth - healthWidth : x + 4, y + 4, healthWidth, 20);
+  ctx.strokeStyle = '#fff0bc';
+  ctx.strokeRect(x, y, 440, 28);
+  ctx.fillStyle = '#fff';
+  ctx.font = '900 18px sans-serif';
+  ctx.fillText(f.name, x, y - 9);
+}
 function drawScene() { const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#132a54');g.addColorStop(.58,'#ff7b5c');g.addColorStop(.59,'#233355');g.addColorStop(1,'#0b142a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H); // skyline
   for(let i=0;i<19;i++){let x=i*70+(i%3)*11,h=75+(i*37%110);rect(x,floor-h,55,h,'#162746'); for(let j=0;j<4;j++) rect(x+8+j*12,floor-h+14+(j%2)*25,5,9,'#f0c25a');}
   ctx.strokeStyle='#6bd7dd55';ctx.lineWidth=2;for(let i=-5;i<12;i++){ctx.beginPath();ctx.moveTo(W/2,floor);ctx.lineTo(i*130,H);ctx.stroke();} ctx.fillStyle='#111a32';ctx.fillRect(0,floor,W,H-floor);
 }
 function loop(t) { let dt=Math.min(32,t-last||16);last=t; if(!gameOver){update(player,cpu,dt,false);update(cpu,player,dt,true);} for(const s of sparks){s.x+=s.vx;s.y+=s.vy;s.vy+=.25;s.life-=dt;}sparks=sparks.filter(s=>s.life>0);messageTime-=dt;shake=Math.max(0,shake-dt*.04);
-  ctx.save();ctx.translate((Math.random()-.5)*shake,0);drawScene();bar(42,36,player);bar(618,36,cpu,true);ctx.fillStyle='#f4df8b';ctx.font='30px Black Ops One, Impact';ctx.fillText('99',520,61);drawFighter(player);drawFighter(cpu);for(const s of sparks){ctx.globalAlpha=s.life/400;ctx.fillStyle=s.color;ctx.fillRect(s.x,s.y,5,5);}if(messageTime>0){ctx.globalAlpha=Math.min(1,messageTime/150);ctx.fillStyle='#fff1b1';ctx.font='34px Black Ops One, Impact';ctx.fillText(message,W/2-100,145);}ctx.restore();requestAnimationFrame(loop); }
+  ctx.save();ctx.translate((Math.random()-.5)*shake,0);drawScene();bar(42,36,player,'#4ad9ff');bar(618,36,cpu,'#ff5964',true);ctx.fillStyle='#f4df8b';ctx.font='30px Black Ops One, Impact';ctx.fillText('99',520,61);drawFighter(player);drawFighter(cpu);for(const s of sparks){ctx.globalAlpha=s.life/400;ctx.fillStyle=s.color;ctx.fillRect(s.x,s.y,5,5);}if(messageTime>0){ctx.globalAlpha=Math.min(1,messageTime/150);ctx.fillStyle='#fff1b1';ctx.font='34px Black Ops One, Impact';ctx.fillText(message,W/2-100,145);}ctx.restore();requestAnimationFrame(loop); }
 requestAnimationFrame(loop);
